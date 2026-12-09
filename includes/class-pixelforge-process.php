@@ -27,6 +27,9 @@ class PixelForge_Process {
 
 		// Auto-convert freshly uploaded images, when enabled.
 		add_filter( 'wp_generate_attachment_metadata', array( __CLASS__, 'maybe_convert_on_upload' ), 20, 2 );
+
+		// Remove generated files when their attachment is deleted.
+		add_action( 'delete_attachment', array( 'PixelForge_Converter', 'remove_attachment' ) );
 	}
 
 	/**
@@ -51,7 +54,7 @@ class PixelForge_Process {
 			return $metadata;
 		}
 
-		$res   = PixelForge_Converter::convert_attachment( $attachment_id, $settings['formats'], $settings['quality'] );
+		$res   = PixelForge_Converter::convert_attachment( $attachment_id, $settings['formats'], $settings['quality'], ! empty( $settings['skip_larger'] ) );
 		$stats = self::get_stats();
 		$stats['images']       += 1;
 		$stats['files']        += count( $res['created'] );
@@ -86,10 +89,11 @@ class PixelForge_Process {
 			}
 		}
 		return array(
-			'formats' => $formats,
-			'quality' => 82,
-			'serve'   => 0,
-			'auto'    => 0,
+			'formats'     => $formats,
+			'quality'     => 82,
+			'serve'       => 0,
+			'auto'        => 0,
+			'skip_larger' => 1,
 		);
 	}
 
@@ -128,10 +132,11 @@ class PixelForge_Process {
 		$quality = max( 1, min( 100, $quality ) );
 
 		return array(
-			'formats' => $formats,
-			'quality' => $quality,
-			'serve'   => empty( $raw['serve'] ) ? 0 : 1,
-			'auto'    => empty( $raw['auto'] ) ? 0 : 1,
+			'formats'     => $formats,
+			'quality'     => $quality,
+			'serve'       => empty( $raw['serve'] ) ? 0 : 1,
+			'auto'        => empty( $raw['auto'] ) ? 0 : 1,
+			'skip_larger' => empty( $raw['skip_larger'] ) ? 0 : 1,
 		);
 	}
 
@@ -256,6 +261,7 @@ class PixelForge_Process {
 			'quality' => isset( $_POST['quality'] ) ? (int) $_POST['quality'] : 82, // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			'serve'   => isset( $_POST['serve'] ) ? (int) $_POST['serve'] : 0, // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			'auto'    => isset( $_POST['auto'] ) ? (int) $_POST['auto'] : 0, // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			'skip_larger' => isset( $_POST['skip_larger'] ) ? (int) $_POST['skip_larger'] : 0, // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		);
 
 		$settings = self::sanitize_settings( $raw );
@@ -297,7 +303,7 @@ class PixelForge_Process {
 		$log   = array();
 
 		foreach ( $ids as $id ) {
-			$res = PixelForge_Converter::convert_attachment( $id, $settings['formats'], $settings['quality'] );
+			$res = PixelForge_Converter::convert_attachment( $id, $settings['formats'], $settings['quality'], ! empty( $settings['skip_larger'] ) );
 
 			$stats['images']       += 1;
 			$stats['files']        += count( $res['created'] );
@@ -402,7 +408,7 @@ class PixelForge_Process {
 		}
 
 		$was_done = (bool) get_post_meta( $id, PixelForge_Converter::DONE_META, true );
-		$res      = PixelForge_Converter::convert_attachment( $id, $settings['formats'], $settings['quality'] );
+		$res      = PixelForge_Converter::convert_attachment( $id, $settings['formats'], $settings['quality'], ! empty( $settings['skip_larger'] ) );
 
 		$stats = self::get_stats();
 		if ( ! $was_done ) {

@@ -307,6 +307,15 @@ class PixelForge_Admin {
 							</label>
 						</td>
 					</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Skip files that come out larger', 'pixel-forge' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" id="pf-skip-larger" value="1" <?php checked( ! empty( $settings['skip_larger'] ) ); ?> />
+							<?php esc_html_e( 'If a WebP or AVIF file is not smaller than the original, delete it and keep serving the original. Small or already well-compressed images often grow when converted.', 'pixel-forge' ); ?>
+						</label>
+					</td>
+				</tr>
 			</table>
 			<p>
 				<button type="button" class="button" id="pf-save"><?php esc_html_e( 'Save settings', 'pixel-forge' ); ?></button>

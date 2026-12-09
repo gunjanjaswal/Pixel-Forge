@@ -47,9 +47,10 @@ class PixelForge_Converter {
 	 * @param int      $attachment_id Attachment post ID.
 	 * @param string[] $formats       Formats to write, e.g. array( 'webp', 'avif' ).
 	 * @param int      $quality       Encoder quality, 1-100.
+	 * @param bool     $skip_larger   Delete and skip any generated file that is not smaller than its source.
 	 * @return array{created:string[],bytes_source:int,bytes_webp:int,bytes_avif:int,errors:string[]}
 	 */
-	public static function convert_attachment( $attachment_id, $formats, $quality ) {
+	public static function convert_attachment( $attachment_id, $formats, $quality, $skip_larger = false ) {
 		$result = array(
 			'created'      => array(),
 			'bytes_source' => 0,
@@ -119,6 +120,13 @@ class PixelForge_Converter {
 					continue;
 				}
 
+				$out_bytes = (int) filesize( $saved['path'] );
+				if ( $skip_larger && $out_bytes >= $source_bytes ) {
+					// No saving over the original, so keep serving the original.
+					wp_delete_file( $saved['path'] );
+					continue;
+				}
+
 				$rel_saved = ltrim( str_replace( $base, '', $saved['path'] ), '/' );
 				if ( ! in_array( $rel_saved, $recorded, true ) ) {
 					$recorded[] = $rel_saved;
@@ -126,7 +134,6 @@ class PixelForge_Converter {
 				$result['created'][] = $rel_saved;
 				$source_used         = true;
 
-				$out_bytes = (int) filesize( $saved['path'] );
 				if ( 'avif' === $ext ) {
 					$result['bytes_avif'] += $out_bytes;
 				} else {
@@ -179,6 +186,10 @@ class PixelForge_Converter {
 		$removed = 0;
 
 		foreach ( $files as $rel ) {
+			// Empty entries would point at the uploads folder itself.
+			if ( '' === ltrim( (string) $rel, '/' ) ) {
+				continue;
+			}
 			$path = $base . ltrim( (string) $rel, '/' );
 			if ( file_exists( $path ) ) {
 				wp_delete_file( $path );

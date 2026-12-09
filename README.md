@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white" alt="PHP 7.4+">
   <img src="https://img.shields.io/badge/Tested%20up%20to-7.2-21759B?logo=wordpress&logoColor=white" alt="Tested up to 7.2">
   <img src="https://img.shields.io/badge/License-GPLv2%2B-3DA639?logo=gnu&logoColor=white" alt="License GPLv2+">
-  <img src="https://img.shields.io/badge/version-1.1.1-8b5cf6" alt="Version 1.1.1">
+  <img src="https://img.shields.io/badge/version-1.2.0-8b5cf6" alt="Version 1.2.0">
 </p>
 
 <p align="center">
@@ -61,6 +61,7 @@ Image conversion is a crowded space, so here is where Pixel Forge draws its line
 | | Feature | What you get |
 | :---: | --- | --- |
 | 🖼️ | **WebP + AVIF** | Convert to either format or both, whichever your server can create. |
+| ⚡ | **Convert on upload** | Optionally convert every new upload automatically, using the same formats and quality as the bulk tool. |
 | 📊 | **Live progress** | Small AJAX batches with a progress bar, running counts, and a log, so big libraries never time out. |
 | 🗂️ | **Media Library column** | A Next-gen column with per-image savings and one-click Convert or Remove on each row. |
 | 🏠 | **Fully local** | No third-party service, no account, no API key. Nothing about an image leaves your site. |
@@ -68,6 +69,8 @@ Image conversion is a crowded space, so here is where Pixel Forge draws its line
 | 🔒 | **Originals safe** | New files are written alongside originals. Your JPEGs and PNGs are never modified. |
 | ↩ | **One-click rollback** | Delete every generated file in one go. Originals stay exactly as they are. |
 | 🎚️ | **Quality control** | Pick the encoder quality that balances size against detail. |
+| 📉 | **Skip larger files** | If a WebP or AVIF copy comes out bigger than the original, it's deleted and visitors keep getting the original. On by default. |
+| 🧹 | **Cleans up after itself** | Delete an image from the Media Library and its WebP and AVIF copies go with it. |
 | 🖥️ | **Optional serving** | Deliver next-gen files through a `<picture>` tag with the original as a fallback. |
 | 🧩 | **No dependencies** | Uses WordPress' own image engine (GD or Imagick). No libraries, no build step. |
 
@@ -102,10 +105,10 @@ Each original keeps its place. The new file is written next to it with the forma
 
 Everything happens on one screen at **Media → Pixel Forge**:
 
-- **Status cards** — images converted, next-gen files created, how much smaller they are, and how many are still to go.
-- **A progress bar** — conversion runs in small batches (AVIF encoding is CPU-heavy, so small is deliberate), and the bar and counts update after each batch.
-- **A live log** — each image as it is processed, with any errors called out.
-- **Stop any time** — the run pauses after the current batch. Start again whenever; it picks up where it left off.
+- **Status cards**: images converted, next-gen files created, how much smaller they are, and how many are still to go.
+- **A progress bar**: conversion runs in small batches (AVIF encoding is CPU-heavy, so small is deliberate), and the bar and counts update after each batch.
+- **A live log**: each image as it is processed, with any errors called out.
+- **Stop any time**: the run pauses after the current batch. Start again whenever; it picks up where it left off.
 
 ## Rollback
 
@@ -135,8 +138,8 @@ The browser downloads the first format it can decode and falls back to the origi
 
 ### From your dashboard
 
-1. Download this repository as a ZIP.
-2. **Plugins → Add New → Upload Plugin**, choose the ZIP, install and activate.
+1. Go to **Plugins → Add New** and search for Pixel Forge, or download it from [WordPress.org](https://wordpress.org/plugins/pixel-forge/) or as a ZIP of this repository.
+2. If you downloaded a ZIP, use **Plugins → Add New → Upload Plugin**, then install and activate.
 
 ### Manually
 
@@ -159,7 +162,8 @@ The settings screen detects and shows which formats your server can actually cre
 2. Tick the formats you want (WebP, AVIF, or both) and set the quality. **Save settings.**
 3. Click **Start conversion** and watch the progress bar.
 4. (Optional) Turn on **Serve next-gen images** to deliver them on the front end.
-5. Changed your mind? Use **Rollback** to remove every generated file.
+5. (Optional) Turn on **Convert new uploads** so future images are converted as you add them.
+6. Changed your mind? Use **Rollback** to remove every generated file.
 
 ## Settings
 
@@ -168,6 +172,8 @@ The settings screen detects and shows which formats your server can actually cre
 | **Formats** | Convert to WebP, AVIF, or both. Unavailable formats are disabled automatically. |
 | **Quality** | Encoder quality (1–100). 80–85 suits most photos. |
 | **Serve next-gen images** | Whether to output `<picture>` tags on the front end. Off by default. |
+| **Convert new uploads** | Convert each new upload to your chosen formats automatically. Off by default. |
+| **Skip files that come out larger** | Delete a WebP or AVIF copy that ends up bigger than the original. On by default. |
 
 ## FAQ
 
@@ -180,6 +186,9 @@ Next to each original, with the format appended: `image.jpg.webp`, `image.jpg.av
 **Will my pages break if a next-gen file is missing?**
 No. Serving uses `<picture>` with the original `<img>` as the final fallback, so the browser always has the original to fall back to.
 
+**What happens to the next-gen files when I delete an image?**
+They're deleted too. Removing an image from the Media Library also removes the WebP and AVIF copies Pixel Forge made for it.
+
 **Why is AVIF slower than WebP?**
 AVIF encoding is more CPU-intensive. That is exactly why conversion runs in small batches rather than one long request.
 
@@ -191,8 +200,9 @@ Serving rewrites standard `<img>` tags in content, featured images, and attachme
 | Version | Status | Focus |
 | --- | :---: | --- |
 | **1.0** | ✅ Shipped | Bulk WebP/AVIF conversion, batched progress UI, quality control, `<picture>` serving, one-click rollback |
-| **1.1** | 🛠️ Planned | Convert automatically on upload; per-image actions in the Media Library |
-| **1.2** | 💡 Exploring | WebP/AVIF for the editor, bulk re-convert at a new quality, size/skip rules |
+| **1.1** | ✅ Shipped | Convert automatically on upload |
+| **1.2** | ✅ Shipped | Skip copies that come out larger than the original; remove next-gen copies when an image is deleted |
+| **Next** | 💡 Exploring | WebP/AVIF for the editor, bulk re-convert at a new quality, more size/skip rules |
 
 ## Contributing
 
@@ -200,7 +210,9 @@ Issues and pull requests are welcome at [github.com/gunjanjaswal/Pixel-Forge](ht
 
 ## Changelog
 
-The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+### 1.2.0
+- New: "Skip files that come out larger" option, on by default. Small or already well-compressed images sometimes grow when converted. When that happens the WebP or AVIF copy is deleted and visitors keep getting the original.
+- Fix: deleting an image from the Media Library now also deletes the WebP and AVIF copies Pixel Forge made for it. Before, those files were left behind in the uploads folder.
 
 ### 1.1.1
 - Tested and confirmed compatible with WordPress 7.1.4.
@@ -224,6 +236,8 @@ Bug or idea? Open an issue, or email [hello@gunjanjaswal.me](mailto:hello@gunjan
 - Website: [gunjanjaswal.me](https://gunjanjaswal.me)
 - Email: [hello@gunjanjaswal.me](mailto:hello@gunjanjaswal.me)
 - Ko-fi: [ko-fi.com/gunjanjaswal](https://ko-fi.com/gunjanjaswal)
+- GitHub: [@gunjanjaswal](https://github.com/gunjanjaswal)
+- WordPress.org: [pixel-forge](https://wordpress.org/plugins/pixel-forge/)
 
 ## License
 
