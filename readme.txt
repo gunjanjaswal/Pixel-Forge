@@ -5,7 +5,7 @@ Tags: webp, avif, images, performance, optimization
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Open Media > Pixel Forge and use the Rollback section. It deletes every file the
 1. The Pixel Forge screen: status cards, settings, and the conversion progress bar.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fix: removing generated files now only deletes WebP and AVIF files inside the uploads folder.
 
 = 1.2.0 =
 * New: "Skip files that come out larger" option, on by default. Small or already well-compressed images sometimes grow when converted. When that happens the WebP or AVIF copy is deleted and visitors keep getting the original.

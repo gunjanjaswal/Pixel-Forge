@@ -190,9 +190,12 @@ class PixelForge_Converter {
 			if ( '' === ltrim( (string) $rel, '/' ) ) {
 				continue;
 			}
+			// Only ever delete generated .webp/.avif files inside the uploads folder.
+			if ( ! preg_match( '/\.(webp|avif)$/i', (string) $rel ) ) {
+				continue;
+			}
 			$path = $base . ltrim( (string) $rel, '/' );
-			if ( file_exists( $path ) ) {
-				wp_delete_file( $path );
+			if ( file_exists( $path ) && wp_delete_file_from_directory( $path, $base ) ) {
 				$removed++;
 			}
 		}

@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white" alt="PHP 7.4+">
   <img src="https://img.shields.io/badge/Tested%20up%20to-7.2-21759B?logo=wordpress&logoColor=white" alt="Tested up to 7.2">
   <img src="https://img.shields.io/badge/License-GPLv2%2B-3DA639?logo=gnu&logoColor=white" alt="License GPLv2+">
-  <img src="https://img.shields.io/badge/version-1.2.0-8b5cf6" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/version-1.2.1-8b5cf6" alt="Version 1.2.0">
 </p>
 
 <p align="center">
@@ -209,6 +209,9 @@ Serving rewrites standard `<img>` tags in content, featured images, and attachme
 Issues and pull requests are welcome at [github.com/gunjanjaswal/Pixel-Forge](https://github.com/gunjanjaswal/Pixel-Forge). A sample image and your settings help a lot when reporting a bug.
 
 ## Changelog
+
+### 1.2.1
+- Fix: removing generated files now only deletes WebP and AVIF files inside the uploads folder.
 
 ### 1.2.0
 - New: "Skip files that come out larger" option, on by default. Small or already well-compressed images sometimes grow when converted. When that happens the WebP or AVIF copy is deleted and visitors keep getting the original.
