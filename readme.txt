@@ -5,7 +5,7 @@ Tags: webp, avif, images, performance, optimization
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Open Media > Pixel Forge and use the Rollback section. It deletes every file the
 1. The Pixel Forge screen: status cards, settings, and the conversion progress bar.
 
 == Changelog ==
+
+= 1.2.2 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
 = 1.2.1 =
 * Fix: removing generated files now only deletes WebP and AVIF files inside the uploads folder.
