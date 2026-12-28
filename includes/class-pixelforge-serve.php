@@ -48,8 +48,9 @@ class PixelForge_Serve {
 			return $html;
 		}
 
+		// Skip images already inside a <picture>: core runs both thumbnail filters on the same HTML.
 		return (string) preg_replace_callback(
-			'/<img\b[^>]*>/i',
+			'/<picture\b.*?<\/picture>(*SKIP)(*FAIL)|<img\b[^>]*>/is',
 			array( __CLASS__, 'rewrite_tag' ),
 			$html
 		);
